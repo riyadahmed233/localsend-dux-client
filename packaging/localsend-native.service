@@ -1,0 +1,18 @@
+[Unit]
+Description=LocalSend Native receiver
+PartOf=graphical-session.target
+Requisite=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
+
+[Service]
+ExecStart=/usr/bin/localsend-native
+Restart=on-failure
+RestartSec=5
+StateDirectory=localsend-native
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=graphical-session.target

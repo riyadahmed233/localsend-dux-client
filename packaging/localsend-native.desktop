@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LocalSend Native
+Comment=Receive files from nearby devices
+Exec=/usr/bin/systemctl --user start localsend-native.service
+Icon=localsend-native-symbolic
+Terminal=false
+NoDisplay=true
+Categories=Network;FileTransfer;
