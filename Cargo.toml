@@ -1,0 +1,22 @@
+[package]
+name = "localsend-native"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.97"
+
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+ksni = { version = "0.3.9", default-features = false, features = ["tokio"] }
+localsend = { git = "https://github.com/localsend/localsend.git", rev = "5f952040f8c769db70fa915415248a3e95fdd71c", features = ["discovery"] }
+pem = "4"
+rtnetlink = "0.21"
+rustix = { version = "1", features = ["fs"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+url = "2"
+zbus = { version = "5", default-features = false, features = ["tokio"] }
