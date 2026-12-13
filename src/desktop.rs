@@ -233,8 +233,31 @@ impl ksni::Tray for Tray {
     fn title(&self) -> String {
         "LocalSend Native".into()
     }
-    fn icon_name(&self) -> String {
-        ICON.into()
+    fn icon_pixmap(&self) -> Vec<ksni::Icon> {
+        // The tray must also work when running from Cargo without an installed icon theme.
+        let mask = [
+            "................",
+            ".......##.......",
+            ".......##.......",
+            ".......##.......",
+            ".......##.......",
+            "....#..##..#....",
+            "....##.##.##....",
+            ".....######.....",
+            "......####......",
+            ".......##.......",
+            ".##..........##.",
+            ".##..........##.",
+            ".##..........##.",
+            ".##############.",
+            ".##############.",
+            "................",
+        ];
+        vec![ksni::Icon {
+            width: 16,
+            height: 16,
+            data: mask.iter().flat_map(|row| row.bytes()).flat_map(|pixel| if pixel == b'#' { [255, 160, 160, 160] } else { [0; 4] }).collect(),
+        }]
     }
     fn menu(&self) -> Vec<ksni::MenuItem<Self>> {
         vec![
